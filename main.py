@@ -16,12 +16,13 @@ Method: weigh base, then heart, then top into amber glass; stir until ambroxan c
 Safety: patch-test one spray on inner elbow, wait 24h; stop if red or itchy. Keep from eyes, flames and children; check each supplier's IFRA limit before scaling up."""
 
 LIMIT = 1000
+OUTPUT = "/output/entry.txt"
 
 
 def main():
     assert 1 <= len(TEXT) <= LIMIT, len(TEXT)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+    os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
+    with open(OUTPUT, "w", encoding="utf-8") as fh:
         fh.write(TEXT + "\n")
 
 
